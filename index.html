@@ -89,8 +89,15 @@
             { d: 10, t: "Teddy Day", e: "🧸", txt: "A virtual squeeze since I'm not there. This teddy holds my place until I can hold you myself." }
         ];
 
-        let currentIdx = 2; // Today is Feb 9th
-        const maxUnlocked = 2;
+	// NEW DYNAMIC LOGIC
+	const today = new Date();
+	const start = new Date("2026-02-07");
+	// This calculates the index (0 for Feb 7, 1 for Feb 8, etc.)
+	const diff = Math.floor((today - start) / (1000 * 60 * 60 * 24));
+
+	// This sets the page to today's date automatically
+	let currentIdx = Math.min(Math.max(diff, 0), days.length - 1); 
+	const maxUnlocked = currentIdx;
 
         function toggleMute() {
             const player = document.getElementById('player');
